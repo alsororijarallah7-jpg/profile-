@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>السيرة الذاتية - جارالله السروري</title>
+
+  <style>
+    :root {
+      --primary: #1565c0;
+      --primary-light: #1e88e5;
+      --bg: #f4f6fb;
+      --text-main: #1f2933;
+      --text-muted: #6b7280;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Tahoma", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+    }
+
+    .cv-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      border-radius: 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    /* الهيدر */
+    .cv-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: radial-gradient(circle at top right, #1e88e5, #0d47a1);
+      color: #ffffff;
+    }
+
+    .cv-photo {
+      width: 110px;
+      height: 110px;
+      border-radius: 999px;
+      border: 3px solid rgba(255,255,255,0.9);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .cv-main-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cv-name {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .cv-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      color: #e0f2fe;
+    }
+
+    .cv-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      font-size: 13px;
+    }
+
+    .cv-contacts span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    /* الجسم الرئيسي: عمودين */
+    .cv-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr);
+      gap: 0;
+    }
+
+    .cv-column {
+      padding: 20px 22px;
+    }
+
+    .cv-column:nth-child(1) {
+      border-left: 1px solid var(--border);
+      background-color: #f9fafb;
+    }
+
+    /* العناوين */
+    .section-title {
+      margin: 0 0 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 4px;
+      height: 18px;
+      border-radius: 999px;
+      background: linear-gradient(to bottom, var(--primary-light), var(--primary));
+    }
+
+    .section-block {
+      margin-bottom: 18px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .tag {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: #e3f2fd;
+      color: #0b3c7d;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      font-size: 13px;
+    }
+
+    ul.clean-list li {
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    .item-title {
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 4px;
+    }
+
+    /* الفوتر */
+    .cv-footer {
+      text-align: center;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background-color: #f3f4f6;
+    }
+
+    /* استجابة الموبايل */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .cv-header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .cv-name {
+        font-size: 22px;
+      }
+
+      .cv-title {
+        font-size: 14px;
+      }
+
+      .cv-contacts {
+        justify-content: center;
+      }
+
+      .cv-body {
+        grid-template-columns: 1fr;
+      }
+
+      .cv-column:nth-child(1) {
+        border-left: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .cv-photo {
+        width: 90px;
+        height: 90px;
+      }
+
+      .cv-column {
+        padding: 16px 14px;
+      }
+
+      .section-title {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cv-wrapper">
+
+    <!-- الهيدر -->
+    <header class="cv-header">
+      <img src="img/IMG_0003.JPG" alt="جارالله السروري" class="cv-photo">
+
+      <div class="cv-main-info">
+        <h1 class="cv-name">جارالله أحمد السروري</h1>
+        <p class="cv-title">مطور واجهات ويب وتطبيقات مدرسية</p>
+
+        <div class="cv-contacts">
+          <span>📞 778362696</span>
+          <span>✉️ jarallah@gmail.com</span>
+          <span>📍 صنعاء، اليمن</span>
+          
+        </div>
+      </div>
+    </header>
+
+    <!-- الجسم -->
+    <div class="cv-body">
+
+      <!-- العمود الأيسر: معلومات سريعة -->
+      <aside class="cv-column">
+
+        <section class="section-block">
+          <h2 class="section-title">نبذة مختصرة</h2>
+          <p class="muted">
+            مطور ويب يركز على بناء لوحات تحكم وأنظمة مدرسية متجاوبة، مع اهتمام كبير بتجربة المستخدم وربط الواجهات مع قواعد البيانات وواجهات برمجة التطبيقات.
+          </p>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">المعلومات الشخصية</h2>
+          <ul class="clean-list">
+            <li><strong>العمر:</strong> 22 سنة</li>
+            <li><strong>الحالة:</strong> متفرغ للعمل</li>
+            <li><strong>الجنسية:</strong> يمني</li>
+          </ul>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">المهارات التقنية</h2>
+          <div class="tag-list">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3 / Tailwind</span>
+            <span class="tag">JavaScript أساسيات</span>
+            <span class="tag">PHP</span>
+            <span class="tag">Laravel</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Responsive Design</span>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">المهارات الشخصية</h2>
+          <ul class="clean-list">
+            <li>العمل ضمن فريق والتواصل الجيد مع العملاء.</li>
+            <li>التركيز على التفاصيل وحل المشكلات.</li>
+            <li>القدرة على التعلم السريع للتقنيات الجديدة.</li>
+          </ul>
+        </section>
+
+      </aside>
+
+      <!-- العمود الأيمن: خبرة وتعليم ومشاريع -->
+      <main class="cv-column">
+
+        <section class="section-block">
+          <h2 class="section-title">الخبرة العملية</h2>
+
+          <div>
+            <p class="item-title">مطور واجهات ويب (مشاريع شخصية وحرة)</p>
+            <p class="item-meta">2022 - حتى الآن</p>
+            <ul class="clean-list">
+              <li>بناء واجهة نظام إدارة مدارس تشمل تسجيل الطلاب، الحضور، الدرجات ولوحة تحكم للإدارة.</li>
+              <li>تصميم صفحات هبوط ومواقع شخصية متجاوبة لمختلف المقاسات.</li>
+              <li>ربط الواجهات بقواعد بيانات MySQL باستخدام PHP.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:12px;">
+            <p class="item-title">متدرب تطوير مواقع</p>
+            <p class="item-meta">شركة تصميم مواقع — مدة 5 أشهر</p>
+            <ul class="clean-list">
+              <li>المساهمة في تطوير قوالب جاهزة للشركات الصغيرة.</li>
+              <li>تحسين سرعة الصفحات وتجربة المستخدم على الموبايل.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">التعليم</h2>
+          <div>
+            <p class="item-title">بكالوريوس تقنية معلومات</p>
+            <p class="item-meta">جامعة الرازي — 2025</p>
+            <p class="muted">
+              مشاريع تخرج مرتبطة بتطوير أنظمة ويب تعليمية ولوحات تحكم للإدارة.
+            </p>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">المشاريع البارزة</h2>
+
+          <div>
+            <p class="item-title">منصة إدارة مدارس</p>
+            <p class="item-meta">PHP / MySQL / HTML / CSS</p>
+            <ul class="clean-list">
+              <li>لوحة تحكم للإدارة مع تقارير طلاب وحضور ورسوم دراسية.</li>
+              <li>واجهات متجاوبة للمعلمين وأولياء الأمور لعرض الدرجات والإشعارات.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:10px;">
+            <p class="item-title">موقع شخصي لمطور ويب</p>
+            <p class="item-meta">HTML / CSS / Tailwind</p>
+            <ul class="clean-list">
+              <li>عرض الأعمال، السيرة الذاتية، ونموذج تواصل متكامل مع خادم PHP.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section-block">
+          <h2 class="section-title">الهوايات والاهتمامات</h2>
+          <ul class="clean-list">
+            <li>تجربة تقنيات الويب الجديدة وتطوير مشاريع تعليمية.</li>
+            <li>متابعة محتوى البرمجة وواجهات المستخدم.</li>
+            <li>القراءة في مجالات التطوير الذاتي والإنتاجية.</li>
+          </ul>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="cv-footer">
+      © 2025 — جارالله أحمد السروري · جاهز لفرص عمل كمطور ويب
+    </footer>
+  </div>
+
+</body>
+</html>
